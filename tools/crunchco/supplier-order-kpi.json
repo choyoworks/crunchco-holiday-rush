@@ -1,0 +1,19 @@
+{
+  "name": "CrunchCoSupplierOnTimeOrders",
+  "label": "Supplier orders received by requested date",
+  "description": "Percentage of fully received purchase orders delivered by the requested calendar date, as of the December 11, 2026 CrunchCo snapshot. Open orders are excluded.",
+  "type": "DeepSee",
+  "baseObject": "PurchaseOrder",
+  "status": "Active",
+  "deepseeKpiSpec": {
+    "namespace": "SC",
+    "cube": "CrunchCoSupplierOrderCube",
+    "valueType": "percentage",
+    "kpiMeasure": "%COUNT",
+    "kpiConditions": ["[Delivery].[H1].[Status].&[OnTime]"],
+    "baseConditions": ["[RateScope].[H1].[Status].&[Completed]"],
+    "kpiDimensions": [
+      {"name": "supplier", "label": "Supplier", "cubeDimension": "[Supplier].[H1].[Id]"}
+    ]
+  }
+}

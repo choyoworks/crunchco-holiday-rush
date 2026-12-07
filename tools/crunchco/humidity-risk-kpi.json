@@ -1,0 +1,18 @@
+{
+  "name": "CrunchCoWarehouseHumidityRisk",
+  "label": "Imported high-humidity forecast hours",
+  "description": "Count of imported National Weather Service periods whose current outdoor relative humidity forecast meets the configured threshold. Synthetic replay is excluded.",
+  "type": "DeepSee",
+  "baseObject": "Location",
+  "status": "Active",
+  "deepseeKpiSpec": {
+    "namespace": "SC",
+    "cube": "CrunchCoHumidityRiskCube",
+    "valueType": "raw",
+    "kpiMeasure": "%COUNT",
+    "kpiConditions": ["[Source].[H1].[Name].&[nws]", "[Risk].[H1].[Level].&[High]"],
+    "kpiDimensions": [
+      {"name": "warehouse", "label": "Warehouse", "cubeDimension": "[Warehouse].[H1].[Id]"}
+    ]
+  }
+}
